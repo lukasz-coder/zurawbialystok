@@ -119,3 +119,13 @@ function syncPhotoInputs() {
 photoLoad.addEventListener('input', syncPhotoInputs);
 photoRadius.addEventListener('input', syncPhotoInputs);
 syncPhotoInputs();
+
+// Przyciski demonstracyjne w sekcji „Jak działa dobór żurawia?”.
+document.querySelectorAll('.demo-preset').forEach(button => {
+  button.addEventListener('click', () => {
+    photoLoad.value = button.dataset.load;
+    photoRadius.value = button.dataset.radius;
+    syncPhotoInputs();
+    document.querySelector('.photo-input-panel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+});

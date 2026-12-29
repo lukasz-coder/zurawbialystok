@@ -373,3 +373,11 @@ table{
 .photo-input-card,.photo-model-tag,.photo-size-note{z-index:2}
 .photo-input-panel{min-height:360px}
 @media(max-width:560px){.photo-input-panel{min-height:330px}.photo-boom-overlay{opacity:.94}}
+
+
+/* Instrukcja obsługi i interaktywne przykłady */
+.how-it-works{width:min(760px,94vw);box-sizing:border-box;margin:22px auto 14px;padding:20px;border:1px solid #dce5ed;border-radius:16px;background:#f5f8fb;color:#172b3d;box-shadow:0 6px 18px rgba(20,45,65,.08)}
+.how-it-works h2{margin:0 0 8px;font-size:22px}.how-it-works p{margin:0 0 14px;line-height:1.5;color:#46596b;font-size:14px}
+.how-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.how-steps>div{display:flex;align-items:flex-start;gap:9px;padding:10px;border-radius:10px;background:#fff;font-size:12px;line-height:1.4}.how-steps b{display:grid;place-items:center;flex:0 0 25px;height:25px;border-radius:50%;background:#1677c8;color:#fff;font-size:14px}
+.demo-presets{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:12px;font-weight:700}.demo-preset{border:0;border-radius:8px;padding:9px 12px;background:#173d5c;color:#fff;font-weight:700;cursor:pointer}.demo-preset:active{transform:scale(.97)}.demo-preset:focus-visible{outline:3px solid #62b5f5;outline-offset:2px}
+@media(max-width:560px){.how-it-works{padding:14px}.how-it-works h2{font-size:19px}.how-steps{grid-template-columns:1fr}.demo-presets{align-items:flex-start}.demo-presets>span{width:100%}}
