@@ -67,3 +67,55 @@ function searchTable() {
 rowSelect.addEventListener('change', searchTable);
 columnSelect.addEventListener('change', searchTable);
 searchTable();
+
+
+// Pola umieszczone na zdjęciu synchronizują się z istniejącą tabelą.
+const photoLoad = document.getElementById('photo-load');
+const photoRadius = document.getElementById('photo-radius');
+const availableDistances = Array.from(columnSelect.options).map(option => Number.parseInt(option.text, 10));
+const photoBoom = {
+  shadow: document.getElementById('photo-boom-shadow'),
+  boom: document.getElementById('photo-boom'),
+  highlight: document.getElementById('photo-boom-highlight'),
+  cable: document.getElementById('photo-boom-cable'),
+  hook: document.getElementById('photo-boom-hook'),
+  distance: document.getElementById('photo-distance-line'),
+  label: document.getElementById('photo-distance-label')
+};
+function updatePhotoBoom(radius) {
+  // Efekt jest ilustracją: kąt i długość są umowną animacją, nie geometrią producenta.
+  const ratio = (radius - 5) / (54 - 5);
+  const angle = (50 - ratio * 38) * Math.PI / 180;
+  const length = 255 + ratio * 205;
+  const x1 = 240, y1 = 245;
+  const x2 = x1 + Math.cos(angle) * length;
+  const y2 = y1 - Math.sin(angle) * length;
+  const path = `M${x1} ${y1} L${x2.toFixed(1)} ${y2.toFixed(1)}`;
+  photoBoom.shadow.setAttribute('d', path);
+  photoBoom.boom.setAttribute('d', path);
+  photoBoom.highlight.setAttribute('d', `M${x1 + 5} ${y1 - 6} L${(x2 - 5).toFixed(1)} ${(y2 + 5).toFixed(1)}`);
+  const cableBottom = Math.min(258, y2 + 105);
+  photoBoom.cable.setAttribute('d', `M${x2.toFixed(1)} ${y2.toFixed(1)} V${cableBottom.toFixed(1)}`);
+  photoBoom.hook.setAttribute('d', `M${(x2 - 7).toFixed(1)} ${cableBottom.toFixed(1)} q7 14 14 0`);
+  photoBoom.distance.setAttribute('d', `M240 300 H${x2.toFixed(1)}`);
+  const labelX = Math.max(300, Math.min(590, (240 + x2) / 2));
+  photoBoom.label.setAttribute('x', labelX.toFixed(1));
+  photoBoom.label.textContent = `Promień: ${radius} m`;
+}
+function syncPhotoInputs() {
+  const load = Math.max(1, Math.min(40, Number.parseInt(photoLoad.value, 10) || 1));
+  const parsedRadius = Number.parseFloat(photoRadius.value);
+  const radius = Math.max(5, Math.min(54, Number.isFinite(parsedRadius) ? parsedRadius : 5));
+  const nearestDistance = availableDistances.reduce((best, value) =>
+    Math.abs(value - radius) < Math.abs(best - radius) ? value : best, availableDistances[0]);
+  photoLoad.value = String(load);
+  photoRadius.value = String(radius);
+  updatePhotoBoom(radius);
+  rowSelect.value = String(load);
+  const matchingOption = Array.from(columnSelect.options).find(option => Number.parseInt(option.text, 10) === nearestDistance);
+  if (matchingOption) columnSelect.value = matchingOption.value;
+  searchTable();
+}
+photoLoad.addEventListener('input', syncPhotoInputs);
+photoRadius.addEventListener('input', syncPhotoInputs);
+syncPhotoInputs();
