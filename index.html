@@ -1,19 +1,27 @@
 <!DOCTYPE html>
-<html lang="pl-Pl">
+<html lang="pl">
      <head>
           <meta charset="UTF-8">
           <meta http-equiv="X-UA-Compatible" content="IE=edge">
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
           <link rel="stylesheet" href="styles.css">
           <link rel="shortcut icon" href="metal.png" >
-          <title>Tabele zurawbialystok</title>
+          <meta name="theme-color" content="#10243a">
+          <meta name="description" content="Orientacyjna tabela doboru żurawia według masy ładunku i odległości.">
+          <title>Żuraw Białystok PRO</title>
      </head>
      <body>
           <header>
 
                 <h1><b>Tabele udźwigów </b></h1>
-               <div id="pic_metal">
-               <img id="logo" src="metal1.png"></a>
+               <div id="pic_metal" class="crane-drawing">
+                    <img id="logo" src="metal1.png" alt="Rysunek żurawia">
+                    <div class="drawing-inputs" aria-label="Wpisz parametry pracy żurawia">
+                        <label for="drawing-weight">Waga ładunku (t)</label>
+                        <input id="drawing-weight" type="number" min="1" max="40" step="1" value="5" inputmode="decimal">
+                        <label for="drawing-distance">Odległość (m)</label>
+                        <input id="drawing-distance" type="number" min="5" max="54" step="1" value="10" inputmode="decimal">
+                    </div>
                 </div>
                
           
@@ -36,87 +44,9 @@
                                      
                                         </select>
                               </div>
-                                   <section class="how-it-works" aria-labelledby="how-title">
-                                     <h2 id="how-title">Jak działa dobór żurawia?</h2>
-                                     <p>Wpisz masę ładunku i promień pracy w polach na zdjęciu. Wysięgnik na ilustracji zmieni położenie, a strona pokaże wynik z tabeli orientacyjnej.</p>
-                                     <div class="how-steps">
-                                       <div><b>1</b><span>Podaj masę ładunku w tonach.</span></div>
-                                       <div><b>2</b><span>Podaj odległość od osi żurawia w metrach.</span></div>
-                                       <div><b>3</b><span>Obserwuj zmianę wysięgnika i sprawdź wynik pod zdjęciem.</span></div>
-                                     </div>
-                                     <div class="demo-presets"><span>Wypróbuj przykład:</span>
-                                       <button type="button" class="demo-preset" data-load="3" data-radius="10">3 t / 10 m</button>
-                                       <button type="button" class="demo-preset" data-load="8" data-radius="20">8 t / 20 m</button>
-                                       <button type="button" class="demo-preset" data-load="12" data-radius="30">12 t / 30 m</button>
-                                     </div>
-                                   </section>
-                                   <section class="photo-input-panel" aria-label="Wprowadzanie parametrów na zdjęciu żurawia">
-                                     <img class="photo-crane" src="https://kran-vertikal.ru/upload/iblock/b50/b50ad76c4d4e248ce1a276acfe506b5f.jpg" alt="Żuraw samojezdny Liebherr LTM 1055-3.2 z wysuniętymi podporami" loading="lazy">
-                                     <svg class="photo-boom-overlay" id="photo-boom-overlay" viewBox="0 0 760 360" preserveAspectRatio="none" aria-label="Poglądowa animacja wysięgnika">
-                                       <defs><filter id="boomGlow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-                                       <path id="photo-boom-shadow" d="M240 245 L500 100" stroke="#172b3d" stroke-width="24" stroke-linecap="round" opacity=".8"/>
-                                       <path id="photo-boom" d="M240 245 L500 100" stroke="#f4b51b" stroke-width="16" stroke-linecap="round" filter="url(#boomGlow)"/>
-                                       <path id="photo-boom-highlight" d="M245 239 L495 104" stroke="#fff0ad" stroke-width="3" stroke-dasharray="10 8"/>
-                                       <path id="photo-boom-cable" d="M500 100 V205" stroke="#fff" stroke-width="3" stroke-dasharray="5 3"/>
-                                       <path id="photo-boom-hook" d="M493 205 q7 14 14 0" fill="none" stroke="#fff" stroke-width="4"/>
-                                       <path id="photo-distance-line" d="M240 300 H500" stroke="#42d5ff" stroke-width="3" stroke-dasharray="8 5"/>
-                                       <rect x="390" y="270" width="145" height="28" rx="14" fill="#10283c" opacity=".88"/>
-                                       <text id="photo-distance-label" x="462" y="289" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">Promień: 5 m</text>
-                                     </svg>
-                                     <div class="photo-model-tag">LIEBHERR LTM 1055-3.2</div>
-                                     <div class="photo-input-card">
-                                       <div class="photo-input-title">Parametry podnoszenia</div>
-                                       <label for="photo-load">Masa ładunku <span>(t)</span></label>
-                                       <input id="photo-load" type="number" min="1" max="40" step="1" value="1" inputmode="decimal">
-                                       <label for="photo-radius">Odległość / promień <span>(m)</span></label>
-                                       <input id="photo-radius" type="number" min="5" max="54" step="1" value="5" inputmode="decimal">
-                                       <div class="photo-input-hint">Wpisz wartości bezpośrednio na zdjęciu</div>
-                                     </div>
-                                     <div class="photo-size-note"><b>55 t</b><span>maks. udźwig nominalny modelu</span></div>
-                                   </section>
-                                   <div id="result">Oblicz</div>
-                                   <section class="crane-visual" aria-labelledby="crane-visual-title">
-                                     <div class="crane-visual__heading">
-                                       <h2 id="crane-visual-title">Wizualizacja pracy żurawia</h2>
-                                       <span class="crane-visual__tag">Schemat poglądowy</span>
-                                     </div>
-                                     <svg id="crane-diagram" viewBox="0 0 640 330" role="img" aria-label="Schemat żurawia z wysięgnikiem, zawieszonym ładunkiem i wymiarowaną odległością">
-                                       <defs>
-                                         <linearGradient id="boomGradient" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f5c542"/><stop offset="1" stop-color="#d88b13"/></linearGradient>
-                                         <marker id="dimArrow" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto-start-reverse"><path d="M0 0 L7 3.5 L0 7 z" fill="#1677c8"/></marker>
-                                       </defs>
-                                       <rect x="0" y="0" width="640" height="330" rx="16" fill="#f4f7fb"/>
-                                       <path d="M24 258 H616" stroke="#9aa8b8" stroke-width="3"/>
-                                       <path d="M145 218 L145 258 M540 218 L540 258" stroke="#a9b5c3" stroke-dasharray="5 5"/>
-                                       <g id="crane-machine">
-                                         <path d="M72 225 L93 198 L211 198 L244 225 Z" fill="#263746"/>
-                                         <rect x="93" y="178" width="108" height="34" rx="7" fill="#e4a51b" stroke="#263746" stroke-width="3"/>
-                                         <rect x="105" y="184" width="35" height="20" rx="3" fill="#b9d9e8" stroke="#263746" stroke-width="2"/>
-                                         <rect x="151" y="184" width="42" height="20" rx="3" fill="#f8d36a" stroke="#263746" stroke-width="2"/>
-                                         <circle cx="111" cy="231" r="17" fill="#263746"/><circle cx="111" cy="231" r="7" fill="#c8d1d9"/>
-                                         <circle cx="207" cy="231" r="17" fill="#263746"/><circle cx="207" cy="231" r="7" fill="#c8d1d9"/>
-                                         <path d="M145 178 L145 150 L163 150 L163 178" fill="#d28a13" stroke="#263746" stroke-width="3"/>
-                                       </g>
-                                       <path id="crane-boom-shadow" d="M153 153 L430 55" stroke="#263746" stroke-width="25" stroke-linecap="round"/>
-                                       <path id="crane-boom" d="M153 153 L430 55" stroke="url(#boomGradient)" stroke-width="17" stroke-linecap="round"/>
-                                       <path id="crane-boom-detail" d="M160 148 L423 60" stroke="#fff0b5" stroke-width="2.5" stroke-dasharray="9 7"/>
-                                       <path id="crane-cable" d="M430 55 V190" stroke="#263746" stroke-width="3"/>
-                                       <path id="crane-hook" d="M422 190 q8 14 16 0" fill="none" stroke="#263746" stroke-width="4"/>
-                                       <g id="crane-load"><rect x="414" y="205" width="32" height="28" rx="3" fill="#1677c8" stroke="#0d4778" stroke-width="2"/><path d="M414 214 H446" stroke="#d8efff" stroke-width="3"/></g>
-                                       <path id="distance-line" d="M153 280 H430" stroke="#1677c8" stroke-width="3" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
-                                       <path id="distance-tick-left" d="M153 264 V289" stroke="#1677c8" stroke-width="2"/>
-                                       <path id="distance-tick-right" d="M430 264 V289" stroke="#1677c8" stroke-width="2"/>
-                                       <rect id="distance-label-bg" x="265" y="264" width="110" height="30" rx="15" fill="#1677c8"/>
-                                       <text id="distance-label" x="320" y="284" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">Odległość: 5 m</text>
-                                       <rect x="452" y="24" width="164" height="62" rx="10" fill="#fff" stroke="#d5dee8"/>
-                                       <text x="466" y="46" fill="#667587" font-size="12">WYBRANY ŻURAW</text>
-                                       <text id="crane-size-label" x="466" y="70" fill="#172b3d" font-size="22" font-weight="800">25 t</text>
-                                       <rect x="452" y="100" width="164" height="62" rx="10" fill="#fff" stroke="#d5dee8"/>
-                                       <text x="466" y="122" fill="#667587" font-size="12">MASA ŁADUNKU</text>
-                                       <text id="load-label" x="466" y="146" fill="#172b3d" font-size="22" font-weight="800">1 t</text>
-                                     </svg>
-                                     <p id="crane-visual-note" class="crane-visual__note">Wybierz masę i odległość, aby zobaczyć schemat. Rysunek jest poglądowy i nie przedstawia rzeczywistej konfiguracji ani zasięgu konkretnego żurawia.</p>
-                                   </section>
+                                        <!-- style="display: none;" -->
+                                   <div id="result" role="status" aria-live="polite">Wybierz wagę i odległość</div>
+                                   <p class="safety-note"><strong>Uwaga:</strong> wynik jest orientacyjną podpowiedzią z tabeli ogólnej. Przed pracą sprawdź oficjalną tabelę udźwigu konkretnego żurawia i jego konfigurację.</p>
                                    <div class="contact">
                                    <a href="http://www.zurawbialystok.pl" style="color: #fff;">Kontakt</a>
                                    </div>
