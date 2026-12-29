@@ -1,12 +1,14 @@
 <!DOCTYPE html>
-<html lang="pl-Pl">
+<html lang="pl">
      <head>
           <meta charset="UTF-8">
           <meta http-equiv="X-UA-Compatible" content="IE=edge">
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
           <link rel="stylesheet" href="styles.css">
           <link rel="shortcut icon" href="metal.png" >
-          <title>Tabele zurawbialystok</title>
+          <meta name="theme-color" content="#10243a">
+          <meta name="description" content="Orientacyjna tabela doboru żurawia według masy ładunku i odległości.">
+          <title>Żuraw Białystok PRO</title>
      </head>
      <body>
           <header>
@@ -31,13 +33,14 @@
           
                                    <label class="select" for="column-select">Odległość:</label>
                                         <select id="column-select">
-                                         <option value="1">5m</option><option value="2">6m</option><option value="3">7m</option><option value="4">8m</option><option value="5">9m</option><option value="6">10m</option><option value="7">12m</option><option value="8">14m</option><option value="9">16m</option><option value="10">18m</option><option value="11">20m</option><option value="12">22m</option><option value="13">24m</option><option value="14">26m</option><option value="15">28m</option><option value="16">30m</option><option value="17">32m</option><option value="18">34m</option><option value="19">36m</option><option value="20">38m</option><option value="21">40m</option><option value="22">42m</option><option value="23">44m</option><option value="24">46m</option><option value="25">48m</option><option value="26">50m</option><option value="26">52m</option><option value="26">54m</option>
+                                         <option value="1">5m</option><option value="2">6m</option><option value="3">7m</option><option value="4">8m</option><option value="5">9m</option><option value="6">10m</option><option value="7">12m</option><option value="8">14m</option><option value="9">16m</option><option value="10">18m</option><option value="11">20m</option><option value="12">22m</option><option value="13">24m</option><option value="14">26m</option><option value="15">28m</option><option value="16">30m</option><option value="17">32m</option><option value="18">34m</option><option value="19">36m</option><option value="20">38m</option><option value="21">40m</option><option value="22">42m</option><option value="23">44m</option><option value="24">46m</option><option value="25">48m</option><option value="26">50m</option><option value="27">52m</option><option value="28">54m</option>
                                      
                                      
                                         </select>
                               </div>
                                         <!-- style="display: none;" -->
-                                   <div id="result">Oblicz</div>
+                                   <div id="result" role="status" aria-live="polite">Wybierz wagę i odległość</div>
+                                   <p class="safety-note"><strong>Uwaga:</strong> wynik jest orientacyjną podpowiedzią z tabeli ogólnej. Przed pracą sprawdź oficjalną tabelę udźwigu konkretnego żurawia i jego konfigurację.</p>
                                    <div class="contact">
                                    <a href="http://www.zurawbialystok.pl" style="color: #fff;">Kontakt</a>
                                    </div>
