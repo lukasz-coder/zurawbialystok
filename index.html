@@ -36,7 +36,30 @@
                                      
                                         </select>
                               </div>
-                                        <!-- style="display: none;" -->
+                                   <section class="photo-input-panel" aria-label="Wprowadzanie parametrów na zdjęciu żurawia">
+                                     <img class="photo-crane" src="https://kran-vertikal.ru/upload/iblock/b50/b50ad76c4d4e248ce1a276acfe506b5f.jpg" alt="Żuraw samojezdny Liebherr LTM 1055-3.2 z wysuniętymi podporami" loading="lazy">
+                                     <svg class="photo-boom-overlay" id="photo-boom-overlay" viewBox="0 0 760 360" preserveAspectRatio="none" aria-label="Poglądowa animacja wysięgnika">
+                                       <defs><filter id="boomGlow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+                                       <path id="photo-boom-shadow" d="M240 245 L500 100" stroke="#172b3d" stroke-width="24" stroke-linecap="round" opacity=".8"/>
+                                       <path id="photo-boom" d="M240 245 L500 100" stroke="#f4b51b" stroke-width="16" stroke-linecap="round" filter="url(#boomGlow)"/>
+                                       <path id="photo-boom-highlight" d="M245 239 L495 104" stroke="#fff0ad" stroke-width="3" stroke-dasharray="10 8"/>
+                                       <path id="photo-boom-cable" d="M500 100 V205" stroke="#fff" stroke-width="3" stroke-dasharray="5 3"/>
+                                       <path id="photo-boom-hook" d="M493 205 q7 14 14 0" fill="none" stroke="#fff" stroke-width="4"/>
+                                       <path id="photo-distance-line" d="M240 300 H500" stroke="#42d5ff" stroke-width="3" stroke-dasharray="8 5"/>
+                                       <rect x="390" y="270" width="145" height="28" rx="14" fill="#10283c" opacity=".88"/>
+                                       <text id="photo-distance-label" x="462" y="289" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">Promień: 5 m</text>
+                                     </svg>
+                                     <div class="photo-model-tag">LIEBHERR LTM 1055-3.2</div>
+                                     <div class="photo-input-card">
+                                       <div class="photo-input-title">Parametry podnoszenia</div>
+                                       <label for="photo-load">Masa ładunku <span>(t)</span></label>
+                                       <input id="photo-load" type="number" min="1" max="40" step="1" value="1" inputmode="decimal">
+                                       <label for="photo-radius">Odległość / promień <span>(m)</span></label>
+                                       <input id="photo-radius" type="number" min="5" max="54" step="1" value="5" inputmode="decimal">
+                                       <div class="photo-input-hint">Wpisz wartości bezpośrednio na zdjęciu</div>
+                                     </div>
+                                     <div class="photo-size-note"><b>55 t</b><span>maks. udźwig nominalny modelu</span></div>
+                                   </section>
                                    <div id="result">Oblicz</div>
                                    <section class="crane-visual" aria-labelledby="crane-visual-title">
                                      <div class="crane-visual__heading">
