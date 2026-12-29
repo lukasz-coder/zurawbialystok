@@ -1,14 +1,12 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="pl-Pl">
      <head>
           <meta charset="UTF-8">
           <meta http-equiv="X-UA-Compatible" content="IE=edge">
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
           <link rel="stylesheet" href="styles.css">
           <link rel="shortcut icon" href="metal.png" >
-          <meta name="theme-color" content="#10243a">
-          <meta name="description" content="Orientacyjna tabela doboru żurawia według masy ładunku i odległości.">
-          <title>Żuraw Białystok PRO</title>
+          <title>Tabele zurawbialystok</title>
      </head>
      <body>
           <header>
@@ -39,8 +37,49 @@
                                         </select>
                               </div>
                                         <!-- style="display: none;" -->
-                                   <div id="result" role="status" aria-live="polite">Wybierz wagę i odległość</div>
-                                   <p class="safety-note"><strong>Uwaga:</strong> wynik jest orientacyjną podpowiedzią z tabeli ogólnej. Przed pracą sprawdź oficjalną tabelę udźwigu konkretnego żurawia i jego konfigurację.</p>
+                                   <div id="result">Oblicz</div>
+                                   <section class="crane-visual" aria-labelledby="crane-visual-title">
+                                     <div class="crane-visual__heading">
+                                       <h2 id="crane-visual-title">Wizualizacja pracy żurawia</h2>
+                                       <span class="crane-visual__tag">Schemat poglądowy</span>
+                                     </div>
+                                     <svg id="crane-diagram" viewBox="0 0 640 330" role="img" aria-label="Schemat żurawia z wysięgnikiem, zawieszonym ładunkiem i wymiarowaną odległością">
+                                       <defs>
+                                         <linearGradient id="boomGradient" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f5c542"/><stop offset="1" stop-color="#d88b13"/></linearGradient>
+                                         <marker id="dimArrow" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto-start-reverse"><path d="M0 0 L7 3.5 L0 7 z" fill="#1677c8"/></marker>
+                                       </defs>
+                                       <rect x="0" y="0" width="640" height="330" rx="16" fill="#f4f7fb"/>
+                                       <path d="M24 258 H616" stroke="#9aa8b8" stroke-width="3"/>
+                                       <path d="M145 218 L145 258 M540 218 L540 258" stroke="#a9b5c3" stroke-dasharray="5 5"/>
+                                       <g id="crane-machine">
+                                         <path d="M72 225 L93 198 L211 198 L244 225 Z" fill="#263746"/>
+                                         <rect x="93" y="178" width="108" height="34" rx="7" fill="#e4a51b" stroke="#263746" stroke-width="3"/>
+                                         <rect x="105" y="184" width="35" height="20" rx="3" fill="#b9d9e8" stroke="#263746" stroke-width="2"/>
+                                         <rect x="151" y="184" width="42" height="20" rx="3" fill="#f8d36a" stroke="#263746" stroke-width="2"/>
+                                         <circle cx="111" cy="231" r="17" fill="#263746"/><circle cx="111" cy="231" r="7" fill="#c8d1d9"/>
+                                         <circle cx="207" cy="231" r="17" fill="#263746"/><circle cx="207" cy="231" r="7" fill="#c8d1d9"/>
+                                         <path d="M145 178 L145 150 L163 150 L163 178" fill="#d28a13" stroke="#263746" stroke-width="3"/>
+                                       </g>
+                                       <path id="crane-boom-shadow" d="M153 153 L430 55" stroke="#263746" stroke-width="25" stroke-linecap="round"/>
+                                       <path id="crane-boom" d="M153 153 L430 55" stroke="url(#boomGradient)" stroke-width="17" stroke-linecap="round"/>
+                                       <path id="crane-boom-detail" d="M160 148 L423 60" stroke="#fff0b5" stroke-width="2.5" stroke-dasharray="9 7"/>
+                                       <path id="crane-cable" d="M430 55 V190" stroke="#263746" stroke-width="3"/>
+                                       <path id="crane-hook" d="M422 190 q8 14 16 0" fill="none" stroke="#263746" stroke-width="4"/>
+                                       <g id="crane-load"><rect x="414" y="205" width="32" height="28" rx="3" fill="#1677c8" stroke="#0d4778" stroke-width="2"/><path d="M414 214 H446" stroke="#d8efff" stroke-width="3"/></g>
+                                       <path id="distance-line" d="M153 280 H430" stroke="#1677c8" stroke-width="3" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
+                                       <path id="distance-tick-left" d="M153 264 V289" stroke="#1677c8" stroke-width="2"/>
+                                       <path id="distance-tick-right" d="M430 264 V289" stroke="#1677c8" stroke-width="2"/>
+                                       <rect id="distance-label-bg" x="265" y="264" width="110" height="30" rx="15" fill="#1677c8"/>
+                                       <text id="distance-label" x="320" y="284" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">Odległość: 5 m</text>
+                                       <rect x="452" y="24" width="164" height="62" rx="10" fill="#fff" stroke="#d5dee8"/>
+                                       <text x="466" y="46" fill="#667587" font-size="12">WYBRANY ŻURAW</text>
+                                       <text id="crane-size-label" x="466" y="70" fill="#172b3d" font-size="22" font-weight="800">25 t</text>
+                                       <rect x="452" y="100" width="164" height="62" rx="10" fill="#fff" stroke="#d5dee8"/>
+                                       <text x="466" y="122" fill="#667587" font-size="12">MASA ŁADUNKU</text>
+                                       <text id="load-label" x="466" y="146" fill="#172b3d" font-size="22" font-weight="800">1 t</text>
+                                     </svg>
+                                     <p id="crane-visual-note" class="crane-visual__note">Wybierz masę i odległość, aby zobaczyć schemat. Rysunek jest poglądowy i nie przedstawia rzeczywistej konfiguracji ani zasięgu konkretnego żurawia.</p>
+                                   </section>
                                    <div class="contact">
                                    <a href="http://www.zurawbialystok.pl" style="color: #fff;">Kontakt</a>
                                    </div>
