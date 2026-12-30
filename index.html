@@ -14,15 +14,18 @@
           <header>
 
                 <h1><b>Tabele udźwigów </b></h1>
-               <div id="pic_metal" class="crane-drawing">
-                    <img id="logo" src="metal1.png" alt="Rysunek żurawia">
-                    <div class="drawing-inputs" aria-label="Wpisz parametry pracy żurawia">
-                        <label for="drawing-weight">Waga ładunku (t)</label>
-                        <input id="drawing-weight" type="number" min="1" max="40" step="1" value="5" inputmode="decimal">
-                        <label for="drawing-distance">Odległość (m)</label>
-                        <input id="drawing-distance" type="number" min="5" max="54" step="1" value="10" inputmode="decimal">
-                    </div>
-                </div>
+               <div id="pic_metal" class="crane-scene">
+                 <img id="logo" src="metal1.png" alt="Żuraw samochodowy na zdjęciu">
+                 <div class="load-control">
+                   <label for="weight-on-image">Waga ładunku</label>
+                   <div class="number-field"><input id="weight-on-image" type="number" min="1" max="40" step="1" value="1" inputmode="numeric"><span>t</span></div>
+                 </div>
+                 <div class="radius-control">
+                   <div class="dimension-line"><span></span><i></i><span></span></div>
+                   <label for="distance-on-image">Odległość / promień pracy</label>
+                   <div class="number-field"><input id="distance-on-image" type="number" min="5" max="54" step="1" value="5" inputmode="numeric"><span>m</span></div>
+                 </div>
+               </div>
                
           
                <div class="container1">

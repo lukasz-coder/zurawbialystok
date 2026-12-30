@@ -4,6 +4,9 @@ const rowSelect = document.getElementById('row-select');
 const columnSelect = document.getElementById('column-select');
 const table = document.getElementById('myTable');
 const resultDiv = document.getElementById('result');
+const weightOnImage = document.getElementById('weight-on-image');
+const distanceOnImage = document.getElementById('distance-on-image');
+const distanceValues = [5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54];
 
 function searchTable() {
   if (!rowSelect || !columnSelect || !table || !resultDiv) return;
@@ -29,40 +32,29 @@ function searchTable() {
   resultDiv.textContent = `Orientacyjnie: żuraw ${crane} · ładunek ${selectedWeight} · odległość ${selectedDistance}`;
 }
 
-rowSelect?.addEventListener('change', searchTable);
-columnSelect?.addEventListener('change', searchTable);
-searchTable();
-
-
-// Pola na rysunku PRO sterują istniejącymi selektorami i tabelą.
-const drawingWeight = document.getElementById('drawing-weight');
-const drawingDistance = document.getElementById('drawing-distance');
-const supportedDistances = [5,6,7,8,9,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54];
-
-function syncDrawingInputs() {
-  if (!drawingWeight || !drawingDistance || !rowSelect || !columnSelect) return;
-  const weight = Number(drawingWeight.value);
-  const distance = Number(drawingDistance.value);
-
-  if (!Number.isFinite(weight) || weight < 1 || weight > 40 ||
-      !Number.isFinite(distance) || distance < 5 || distance > 54) {
-    resultDiv.textContent = 'Wpisz wagę 1–40 t oraz odległość 5–54 m.';
-    return;
-  }
-
-  rowSelect.value = String(Math.round(weight));
-  const nearestDistance = supportedDistances.reduce((best, current) =>
-    Math.abs(current - distance) < Math.abs(best - distance) ? current : best
-  , supportedDistances[0]);
-  const distanceIndex = supportedDistances.indexOf(nearestDistance) + 1;
-  columnSelect.value = String(distanceIndex);
+function syncFromImage() {
+  const weight = Math.min(40, Math.max(1, Number(weightOnImage.value) || 1));
+  const distance = Math.min(54, Math.max(5, Number(distanceOnImage.value) || 5));
+  weightOnImage.value = String(weight);
+  distanceOnImage.value = String(distance);
+  rowSelect.value = String(weight);
+  let nearestIndex = 0;
+  distanceValues.forEach((value, index) => {
+    if (Math.abs(value - distance) < Math.abs(distanceValues[nearestIndex] - distance)) nearestIndex = index;
+  });
+  columnSelect.value = String(nearestIndex + 1);
+  distanceOnImage.value = String(distanceValues[nearestIndex]);
   searchTable();
-
-  if (nearestDistance !== distance) {
-    resultDiv.textContent += ` (w tabeli użyto najbliższej wartości: ${nearestDistance} m)`;
-  }
 }
 
-drawingWeight?.addEventListener('input', syncDrawingInputs);
-drawingDistance?.addEventListener('input', syncDrawingInputs);
-syncDrawingInputs();
+function syncFromSelects() {
+  weightOnImage.value = rowSelect.value;
+  distanceOnImage.value = String(distanceValues[Number(columnSelect.value) - 1] || 5);
+  searchTable();
+}
+
+rowSelect?.addEventListener('change', syncFromSelects);
+columnSelect?.addEventListener('change', syncFromSelects);
+weightOnImage?.addEventListener('change', syncFromImage);
+distanceOnImage?.addEventListener('change', syncFromImage);
+syncFromImage();
