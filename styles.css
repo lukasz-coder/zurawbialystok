@@ -133,3 +133,5 @@ table { display: none; }
 .radius-explainer strong{color:#33485c}
 #obstacle{pointer-events:none}
 @media(max-width:680px){.control-panel{grid-template-columns:1fr 1fr}.radius-explainer{font-size:.72rem}}
+#obstacle{pointer-events:all;cursor:ew-resize;touch-action:none}
+#obstacle #site-block,#obstacle #block-top,#obstacle #block-label{cursor:ew-resize;touch-action:none}
