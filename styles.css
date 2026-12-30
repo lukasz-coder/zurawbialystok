@@ -135,3 +135,13 @@ table { display: none; }
 @media(max-width:680px){.control-panel{grid-template-columns:1fr 1fr}.radius-explainer{font-size:.72rem}}
 #obstacle{pointer-events:all;cursor:ew-resize;touch-action:none}
 #obstacle #site-block,#obstacle #block-top,#obstacle #block-label{cursor:ew-resize;touch-action:none}
+
+/* Mobilny wykres pionowy: 70 m wysokości i 55 m promienia pracy. */
+#crane-visual{width:100%;max-width:390px;height:auto;max-height:none;margin:0 auto;display:block;touch-action:pan-y}
+.crane-visual-wrap{display:flex;flex-direction:column;align-items:center}
+@media(max-width:680px){#crane-visual{width:100%;max-width:390px;height:auto;max-height:none}.crane-visual-wrap{padding:0 6px}.visual-hint{max-width:390px}}
+
+/* Finalne dopasowanie wykresu do ekranu telefonu: pole 55 m × 70 m, skala 1:1. */
+.crane-visual-wrap{width:100%;overflow:hidden}
+#crane-visual{width:100%;max-width:390px;height:auto;aspect-ratio:390/485;max-height:none;margin:0 auto;display:block}
+@media(max-width:420px){.crane-visual-wrap{padding:0 2px}#crane-visual{width:100%;max-width:390px}.simulator-heading{align-items:flex-start}.simulator-heading h2{font-size:1rem}.visual-hint{line-height:1.35}}
