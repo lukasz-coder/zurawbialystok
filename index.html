@@ -14,40 +14,39 @@
           <header>
 
                 <h1><b>Tabele udźwigów </b></h1>
-               <div id="pic_metal" class="crane-scene">
-                 <img id="logo" src="metal1.png" alt="Żuraw samochodowy na zdjęciu">
-                 <div class="load-control">
-                   <label for="weight-on-image">Waga ładunku</label>
-                   <div class="number-field"><input id="weight-on-image" type="number" min="1" max="40" step="1" value="1" inputmode="numeric"><span>t</span></div>
+               <section class="simulator" aria-label="Graficzny symulator pracy żurawia">
+                 <div class="simulator-heading"><div><span class="eyebrow">SYMULATOR 2D</span><h2>Ustaw parametry pracy żurawia</h2></div><span class="live-dot">● Podgląd na żywo</span></div>
+                 <div class="crane-visual-wrap">
+                   <svg id="crane-visual" viewBox="0 0 900 540" role="img" aria-label="Schemat żurawia z regulowanym wysięgnikiem, hakiem i ładunkiem">
+                     <defs>
+                       <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M 30 0 L 0 0 0 30" fill="none" stroke="#dbe5ed" stroke-width="1"/></pattern>
+                       <linearGradient id="boomGrad" x1="0" x2="1"><stop offset="0" stop-color="#263b50"/><stop offset=".5" stop-color="#8796a3"/><stop offset="1" stop-color="#354b60"/></linearGradient>
+                       <filter id="shadow"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".2"/></filter>
+                     </defs>
+                     <rect width="900" height="540" fill="#f5f9fc"/><rect width="900" height="500" fill="url(#grid)"/>
+                     <path d="M0 468 H900" stroke="#8193a3" stroke-width="3"/><path d="M80 468 H825" stroke="#c5d0da" stroke-width="2" stroke-dasharray="8 8"/>
+                     <g id="radius-guide"><path id="radius-line" d="M115 468 H600" stroke="#e46a32" stroke-width="3" stroke-dasharray="9 7"/><path id="radius-tick" d="M600 455 V480" stroke="#e46a32" stroke-width="3"/><text id="radius-label" x="350" y="500" text-anchor="middle" fill="#bd5428" font-size="21" font-weight="800">Promień 20 m</text></g>
+                     <g id="crane-body" filter="url(#shadow)"><rect x="55" y="430" width="115" height="30" rx="5" fill="#172b3e"/><rect x="77" y="395" width="76" height="42" rx="5" fill="#263e54"/><rect x="88" y="377" width="48" height="25" rx="4" fill="#344e65"/><path d="M55 462 L35 477 M170 462 L190 477 M45 477 H180" stroke="#263e54" stroke-width="9" stroke-linecap="round"/><circle cx="110" cy="390" r="13" fill="#e46a32" stroke="#24384b" stroke-width="6"/></g>
+                     <g id="boom-group"><path id="boom-shadow" d="M110 390 L600 180" stroke="#203449" stroke-width="27" stroke-linecap="round"/><path id="boom-shape" d="M110 390 L600 180" stroke="url(#boomGrad)" stroke-width="18" stroke-linecap="round"/><path id="boom-detail" d="M110 390 L600 180" stroke="#c8d2dc" stroke-width="3" stroke-dasharray="20 15"/></g>
+                     <g id="load-group"><path id="hoist-line" d="M600 180 V270" stroke="#263b50" stroke-width="4"/><path id="hook-path" d="M600 270 q-13 0 -13 12 q0 13 13 13 q9 0 9 -9" fill="none" stroke="#263b50" stroke-width="6" stroke-linecap="round"/><rect id="load-box" x="570" y="300" width="60" height="54" rx="4" fill="#d97726" stroke="#8d4719" stroke-width="3"/><path id="load-cross" d="M570 300 L630 354 M630 300 L570 354 M600 300 V354" stroke="#f5b35e" stroke-width="2"/></g>
+                     <g id="tip-handle" tabindex="0" role="slider" aria-label="Przeciągnij, aby zmienić promień i kąt wysięgnika" aria-valuemin="5" aria-valuemax="54" aria-valuenow="20"><circle id="tip-hit" cx="600" cy="180" r="25" fill="transparent"/><circle id="tip-dot" cx="600" cy="180" r="12" fill="#fff" stroke="#e45e32" stroke-width="6"/><text id="drag-hint" x="600" y="145" text-anchor="middle" fill="#bd5428" font-size="17" font-weight="700">PRZECIĄGNIJ</text></g>
+                     <g id="angle-label"><text id="angle-value" x="270" y="350" fill="#34495e" font-size="20" font-weight="800">Kąt 43°</text></g>
+                     <g><text x="28" y="35" fill="#607487" font-size="16" font-weight="700">SCHEMAT POGLĄDOWY — NIE JEST TABELĄ UDŹWIGU</text></g>
+                   </svg>
+                   <div class="visual-hint">Przeciągnij pomarańczowy punkt na końcu wysięgnika, aby zmienić jego zasięg i kąt.</div>
                  </div>
-                 <div class="radius-control">
-                   <div class="dimension-line"><span></span><i></i><span></span></div>
-                   <label for="distance-on-image">Odległość / promień pracy</label>
-                   <div class="number-field"><input id="distance-on-image" type="number" min="5" max="54" step="1" value="5" inputmode="numeric"><span>m</span></div>
+                 <div class="control-panel">
+                   <div class="control-card"><div class="control-title"><span class="control-icon">↔</span><div><small>Promień pracy</small><strong id="radius-readout">20.0 m</strong></div></div><input id="radius-slider" type="range" min="5" max="54" step="1" value="20" aria-label="Promień pracy w metrach"><div class="range-ends"><span>5 m</span><span>54 m</span></div></div>
+                   <div class="control-card"><div class="control-title"><span class="control-icon">⚖</span><div><small>Masa ładunku</small><strong id="weight-readout">1.0 t</strong></div></div><input id="weight-slider" type="range" min="1" max="40" step="1" value="1" aria-label="Masa ładunku w tonach"><div class="range-ends"><span>1 t</span><span>40 t</span></div></div>
+                   <div class="control-card angle-card"><div class="control-title"><span class="control-icon">∠</span><div><small>Kąt wysięgnika</small><strong id="angle-readout">43°</strong></div></div><input id="angle-slider" type="range" min="15" max="75" step="1" value="43" aria-label="Kąt wysięgnika w stopniach"><div class="range-ends"><span>15°</span><span>75°</span></div></div>
                  </div>
-               </div>
-               
-          
+               </section>
+               <div class="visually-hidden" aria-hidden="true">
+                 <select id="row-select"><option value="1" selected>1t</option><option value="2">2t</option><option value="3">3t</option><option value="4">4t</option><option value="5">5t</option><option value="6">6t</option><option value="7">7t</option><option value="8">8t</option><option value="9">9t</option><option value="10">10t</option><option value="11">11t</option><option value="12">12t</option><option value="13">13t</option><option value="14">14t</option><option value="15">15t</option><option value="16">16t</option><option value="17">17t</option><option value="18">18t</option><option value="19">19t</option><option value="20">20t</option><option value="21">21t</option><option value="22">22t</option><option value="23">23t</option><option value="24">24t</option><option value="25">25t</option><option value="26">26t</option><option value="27">27t</option><option value="28">28t</option><option value="29">29t</option><option value="30">30t</option><option value="31">31t</option><option value="32">32t</option><option value="33">33t</option><option value="34">34t</option><option value="35">35t</option><option value="36">36t</option><option value="37">37t</option><option value="38">38t</option><option value="39">39t</option><option value="40">40t</option></select><select id="column-select"><option value="1">5m</option><option value="2">6m</option><option value="3">7m</option><option value="4">8m</option><option value="5">9m</option><option value="6">10m</option><option value="7">12m</option><option value="8">14m</option><option value="9">16m</option><option value="10">18m</option><option value="11" selected>20m</option><option value="12">22m</option><option value="13">24m</option><option value="14">26m</option><option value="15">28m</option><option value="16">30m</option><option value="17">32m</option><option value="18">34m</option><option value="19">36m</option><option value="20">38m</option><option value="21">40m</option><option value="22">42m</option><option value="23">44m</option><option value="24">46m</option><option value="25">48m</option><option value="26">50m</option><option value="27">52m</option><option value="28">54m</option></select></div>
+
                <div class="container1">
                   <div class="page1">
                          <div class="calculate">
-                              <div class="select_buttons">
-                                   <label class="select" for="row-select">Waga:</label>
-                                         <select id="row-select">
-                                         <option value="1">1t</option> <option value="2">2t</option><option value="3">3t</option><option value="4">4t</option><option value="5">5t</option><option value="6">6t</option><option value="7">7t</option><option value="8">8t</option><option value="9">9t</option><option value="10">10t</option><option value="11">11t</option><option value="12">12t</option><option value="13">13t</option><option value="14">14t</option><option value="15">15t</option><option value="16">16t</option><option value="17">17t</option><option value="18">18t</option><option value="19">19t</option><option value="20">20t</option><option value="21">21t</option><option value="22">22t</option><option value="23">23t</option><option value="24">24t</option><option value="25">25t</option><option value="26">26t</option><option value="27">27t</option><option value="28">28t</option><option value="29">29t</option><option value="30">30t</option><option value="31">31t</option><option value="32">32t</option><option value="33">33t</option><option value="34">34t</option><option value="35">35t</option><option value="36">36t</option><option value="37">37t</option><option value="38">38t</option><option value="39">39t</option><option value="40">40t</option>
-                                       
-                                        
-                                        </select>
-                              
-          
-                                   <label class="select" for="column-select">Odległość:</label>
-                                        <select id="column-select">
-                                         <option value="1">5m</option><option value="2">6m</option><option value="3">7m</option><option value="4">8m</option><option value="5">9m</option><option value="6">10m</option><option value="7">12m</option><option value="8">14m</option><option value="9">16m</option><option value="10">18m</option><option value="11">20m</option><option value="12">22m</option><option value="13">24m</option><option value="14">26m</option><option value="15">28m</option><option value="16">30m</option><option value="17">32m</option><option value="18">34m</option><option value="19">36m</option><option value="20">38m</option><option value="21">40m</option><option value="22">42m</option><option value="23">44m</option><option value="24">46m</option><option value="25">48m</option><option value="26">50m</option><option value="27">52m</option><option value="28">54m</option>
-                                     
-                                     
-                                        </select>
-                              </div>
-                                        <!-- style="display: none;" -->
                                    <div id="result" role="status" aria-live="polite">Wybierz wagę i odległość</div>
                                    <p class="safety-note"><strong>Uwaga:</strong> wynik jest orientacyjną podpowiedzią z tabeli ogólnej. Przed pracą sprawdź oficjalną tabelę udźwigu konkretnego żurawia i jego konfigurację.</p>
                                    <div class="contact">

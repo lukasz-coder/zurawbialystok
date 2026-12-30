@@ -106,3 +106,24 @@ table { display: none; }
   .select_buttons { grid-template-columns: 1fr; }
   .buttons_crane { grid-template-columns: 1fr; }
 }
+
+/* Graficzny symulator 2D — sterowanie jak w aplikacji mobilnej */
+.simulator{width:min(100%,1120px);margin:0 auto 20px;background:#fff;border:1px solid #dce4ed;border-radius:20px;overflow:hidden;box-shadow:0 12px 34px #10243a12}
+.simulator-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px 12px}
+.simulator-heading h2{margin:3px 0 0;font-size:clamp(1.05rem,3vw,1.45rem);color:#182638}
+.eyebrow{font-size:.72rem;letter-spacing:.13em;font-weight:900;color:#d65d2d}
+.live-dot{font-size:.78rem;color:#39845d;font-weight:750;white-space:nowrap}
+.crane-visual-wrap{padding:0 12px;background:#f5f9fc}
+#crane-visual{display:block;width:100%;height:auto;max-height:590px;touch-action:pan-y;user-select:none}
+#tip-handle{cursor:grab;touch-action:none}#tip-handle:active{cursor:grabbing}
+.visual-hint{text-align:center;color:#637487;font-size:.82rem;padding:4px 8px 13px}
+.control-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px}
+.control-card{min-width:0;padding:13px 14px;border:1px solid #dce4ed;border-radius:13px;background:#fff;box-shadow:0 2px 6px #10243a0d}
+.control-title{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.control-icon{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:10px;background:#fff0e8;color:#d65d2d;font-size:1.55rem;font-weight:800}
+.control-title small{display:block;color:#6b7784;font-size:.78rem}
+.control-title strong{display:block;color:#182638;font-size:1.25rem;line-height:1.3}
+.control-card input[type=range]{width:100%;accent-color:#e45e32;cursor:pointer}
+.range-ends{display:flex;justify-content:space-between;color:#8793a0;font-size:.72rem;margin-top:3px}
+.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+@media(max-width:680px){body{padding:10px}.simulator{border-radius:15px;margin-bottom:14px}.simulator-heading{padding:13px 14px 9px}.live-dot{font-size:.68rem}.crane-visual-wrap{padding:0 4px}.visual-hint{font-size:.72rem;padding:2px 8px 10px}.control-panel{grid-template-columns:1fr 1fr;padding:9px;gap:8px}.control-card{padding:10px}.control-title{gap:7px;margin-bottom:8px}.control-icon{flex-basis:32px;height:32px;font-size:1.25rem}.control-title strong{font-size:1.1rem}.angle-card{grid-column:1/-1}}
