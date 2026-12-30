@@ -127,3 +127,9 @@ table { display: none; }
 .range-ends{display:flex;justify-content:space-between;color:#8793a0;font-size:.72rem;margin-top:3px}
 .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 @media(max-width:680px){body{padding:10px}.simulator{border-radius:15px;margin-bottom:14px}.simulator-heading{padding:13px 14px 9px}.live-dot{font-size:.68rem}.crane-visual-wrap{padding:0 4px}.visual-hint{font-size:.72rem;padding:2px 8px 10px}.control-panel{grid-template-columns:1fr 1fr;padding:9px;gap:8px}.control-card{padding:10px}.control-title{gap:7px;margin-bottom:8px}.control-icon{flex-basis:32px;height:32px;font-size:1.25rem}.control-title strong{font-size:1.1rem}.angle-card{grid-column:1/-1}}
+
+/* Dodatkowe elementy symulatora: podpory, przeszkoda i opis promienia */
+.radius-explainer{grid-column:1/-1;padding:8px 11px;border-left:3px solid #e46a32;background:#f7f9fc;color:#687789;border-radius:6px;font-size:.76rem;line-height:1.4}
+.radius-explainer strong{color:#33485c}
+#obstacle{pointer-events:none}
+@media(max-width:680px){.control-panel{grid-template-columns:1fr 1fr}.radius-explainer{font-size:.72rem}}

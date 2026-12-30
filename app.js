@@ -1,41 +1,26 @@
 'use strict';
-const rowSelect = document.getElementById('row-select');
-const columnSelect = document.getElementById('column-select');
-const table = document.getElementById('myTable');
-const resultDiv = document.getElementById('result');
-const distanceValues = [5,6,7,8,9,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54];
-const radiusSlider=document.getElementById('radius-slider'), weightSlider=document.getElementById('weight-slider'), angleSlider=document.getElementById('angle-slider');
-const $=id=>document.getElementById(id);
-let radius=20, weight=1, angle=43, dragging=false;
-const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
-function searchTable(){
- if(!rowSelect||!columnSelect||!table||!resultDiv)return;
- const row=Number(rowSelect.value), col=Number(columnSelect.value), cell=table.tBodies[0]?.rows[row-1]?.cells[col];
- const crane=cell?.textContent.trim();
- if(!crane||crane==='-'){resultDiv.textContent=`Brak wskazania w tabeli dla ${weight} t przy ${radius} m.`;return;}
- resultDiv.textContent=`Orientacyjnie: żuraw ${crane} · ładunek ${weight} t · promień ${radius} m`;
-}
+const rowSelect=document.getElementById('row-select'), columnSelect=document.getElementById('column-select'), table=document.getElementById('myTable'), resultDiv=document.getElementById('result');
+const distanceValues=[5,6,7,8,9,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54];
+const $=id=>document.getElementById(id), clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+const lengthSlider=$('length-slider'),weightSlider=$('weight-slider'),supportSlider=$('support-slider'),blockLengthSlider=$('block-length-slider'),blockHeightSlider=$('block-height-slider');
+let boomLength=27.3,boomAngle=43,weight=1,supportWidth=8,blockLength=8,blockHeight=5,dragging=false;
 function nearestDistance(value){return distanceValues.reduce((best,d,i)=>Math.abs(d-value)<Math.abs(distanceValues[best]-value)?i:best,0)+1;}
-function update(){
- radius=Number(radiusSlider.value);weight=Number(weightSlider.value);angle=Number(angleSlider.value);
- const rad=angle*Math.PI/180, x=110+radius*13.4, y=390-radius*13.4*Math.tan(rad)*.72;
- const px=clamp(x,180,820), py=clamp(y,75,370), end=`${px.toFixed(1)} ${py.toFixed(1)}`;
+function searchTable(){if(!rowSelect||!columnSelect||!table||!resultDiv)return;const row=Number(rowSelect.value),col=Number(columnSelect.value),cell=table.tBodies[0]?.rows[row-1]?.cells[col];const crane=cell?.textContent.trim();resultDiv.textContent=(!crane||crane==='-')?`Brak wskazania w tabeli dla ${weight} t przy ${getRadius().toFixed(1)} m.`:`Orientacyjnie: żuraw ${crane} · ładunek ${weight} t · promień ${getRadius().toFixed(1)} m`;}
+function getRadius(){return boomLength*Math.cos(boomAngle*Math.PI/180);}
+function update(){boomLength=Number(lengthSlider.value);weight=Number(weightSlider.value);supportWidth=Number(supportSlider.value);blockLength=Number(blockLengthSlider.value);blockHeight=Number(blockHeightSlider.value);
+ const rad=boomAngle*Math.PI/180,scale=13.4,px=clamp(110+boomLength*Math.cos(rad)*scale,180,850),py=clamp(390-boomLength*Math.sin(rad)*scale*.72,55,390),end=`${px.toFixed(1)} ${py.toFixed(1)}`,radius=getRadius();
  ['boom-shadow','boom-shape','boom-detail'].forEach(id=>$(id).setAttribute('d',`M110 390 L${end}`));
- $('tip-hit').setAttribute('cx',px);$('tip-hit').setAttribute('cy',py);$('tip-dot').setAttribute('cx',px);$('tip-dot').setAttribute('cy',py);$('tip-handle').setAttribute('aria-valuenow',radius);
- $('drag-hint').setAttribute('x',px);$('drag-hint').setAttribute('y',py-32);
- const hookY=py+92, loadY=hookY+28;
- $('hoist-line').setAttribute('d',`M${px} ${py} V${hookY}`);$('hook-path').setAttribute('d',`M${px} ${hookY} q-13 0 -13 12 q0 13 13 13 q9 0 9 -9`);
- $('load-box').setAttribute('x',px-30);$('load-box').setAttribute('y',loadY);$('load-cross').setAttribute('d',`M${px-30} ${loadY} L${px+30} ${loadY+54} M${px+30} ${loadY} L${px-30} ${loadY+54} M${px} ${loadY} V${loadY+54}`);
- $('radius-line').setAttribute('d',`M110 468 H${px}`);$('radius-tick').setAttribute('d',`M${px} 455 V480`);$('radius-label').setAttribute('x',(110+px)/2);$('radius-label').textContent=`Promień ${radius} m`;
- $('angle-value').textContent=`Kąt ${angle}°`;$('angle-value').setAttribute('x',Math.max(180,(110+px)/2-40));$('angle-value').setAttribute('y',Math.max(90,(390+py)/2+34));
- $('radius-readout').textContent=`${radius.toFixed(1)} m`;$('weight-readout').textContent=`${weight.toFixed(1)} t`;$('angle-readout').textContent=`${angle}°`;
- rowSelect.value=String(weight);columnSelect.value=String(nearestDistance(radius));searchTable();
+ $('tip-hit').setAttribute('cx',px);$('tip-hit').setAttribute('cy',py);$('tip-dot').setAttribute('cx',px);$('tip-dot').setAttribute('cy',py);$('drag-hint').setAttribute('x',px);$('drag-hint').setAttribute('y',Math.max(28,py-30));
+ const hookY=py+92,loadY=hookY+28;$('hoist-line').setAttribute('d',`M${px} ${py} V${hookY}`);$('hook-path').setAttribute('d',`M${px} ${hookY} q-13 0 -13 12 q0 13 13 13 q9 0 9 -9`);$('load-box').setAttribute('x',px-30);$('load-box').setAttribute('y',loadY);$('load-cross').setAttribute('d',`M${px-30} ${loadY} L${px+30} ${loadY+54} M${px+30} ${loadY} L${px-30} ${loadY+54} M${px} ${loadY} V${loadY+54}`);
+ $('radius-line').setAttribute('d',`M110 468 H${px}`);$('radius-tick').setAttribute('d',`M${px} 455 V480`);$('radius-label').setAttribute('x',(110+px)/2);$('radius-label').textContent=`Promień ${radius.toFixed(1)} m`;
+ // Adjustable obstacle/block on the worksite.
+ const bw=blockLength*11,bh=blockHeight*12,bx=clamp(510,220,820-bw);$('site-block').setAttribute('x',bx);$('site-block').setAttribute('y',468-bh);$('site-block').setAttribute('width',bw);$('site-block').setAttribute('height',bh);$('block-top').setAttribute('d',`M${bx} ${468-bh} H${bx+bw}`);$('block-label').setAttribute('x',bx+bw/2);$('block-label').setAttribute('y',Math.max(18,468-bh-10));$('block-label').textContent=`OBIEKT ${blockLength} × ${blockHeight} m`;
+ // Outriggers extend symmetrically from the crane chassis.
+ const half=supportWidth*8;$('outrigger-left').setAttribute('d',`M110 430 L${110-half} 455 L${110-half-10} 455`);$('outrigger-right').setAttribute('d',`M110 430 L${110+half} 455 L${110+half+10} 455`);$('outrigger-spread').setAttribute('d',`M${110-half} 482 H${110+half}`);$('support-left-pad').setAttribute('x',110-half-16);$('support-right-pad').setAttribute('x',110+half-4);
+ $('radius-readout').textContent=`${radius.toFixed(1)} m`;$('weight-readout').textContent=`${weight.toFixed(1)} t`;$('length-readout').textContent=`${boomLength.toFixed(1)} m`;$('support-readout').textContent=`${supportWidth.toFixed(1)} m`;$('block-length-readout').textContent=`${blockLength.toFixed(1)} m`;$('block-height-readout').textContent=`${blockHeight.toFixed(1)} m`;
+ rowSelect.value=String(clamp(Math.round(weight),1,40));columnSelect.value=String(nearestDistance(clamp(radius,5,54)));searchTable();
 }
-function setFromPointer(e){const svg=$('crane-visual'),pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());
- const dx=p.x-110,dy=390-p.y;radius=clamp(Math.round(dx/13.4),5,54);angle=clamp(Math.round(Math.atan2(dy,Math.max(1,dx)) * 180/Math.PI / .72),15,75);radiusSlider.value=radius;angleSlider.value=angle;update();}
-$('tip-handle').addEventListener('pointerdown',e=>{dragging=true;$('tip-handle').setPointerCapture(e.pointerId);setFromPointer(e);});
-$('tip-handle').addEventListener('pointermove',e=>{if(dragging)setFromPointer(e);});
-$('tip-handle').addEventListener('pointerup',()=>dragging=false);$('tip-handle').addEventListener('pointercancel',()=>dragging=false);
-$('tip-handle').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();radiusSlider.value=clamp(Number(radiusSlider.value)+(e.key==='ArrowRight'?1:-1),5,54);update();}});
-[radiusSlider,weightSlider,angleSlider].forEach(el=>el.addEventListener('input',update));
-update();
+function setFromPointer(e){const svg=$('crane-visual'),pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse()),dx=p.x-110,dy=(390-p.y)/.72;boomLength=clamp(Math.sqrt(dx*dx+dy*dy)/13.4,10,60);boomAngle=clamp(Math.atan2(dy,Math.max(1,dx))*180/Math.PI,10,80);lengthSlider.value=boomLength.toFixed(1);update();}
+$('tip-handle').addEventListener('pointerdown',e=>{dragging=true;$('tip-handle').setPointerCapture(e.pointerId);setFromPointer(e);});$('tip-handle').addEventListener('pointermove',e=>{if(dragging)setFromPointer(e);});$('tip-handle').addEventListener('pointerup',()=>dragging=false);$('tip-handle').addEventListener('pointercancel',()=>dragging=false);
+$('tip-handle').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();lengthSlider.value=clamp(Number(lengthSlider.value)+(e.key==='ArrowRight'?.5:-.5),10,60);update();}});
+[lengthSlider,weightSlider,supportSlider,blockLengthSlider,blockHeightSlider].forEach(el=>el.addEventListener('input',update));update();
